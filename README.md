@@ -25,6 +25,15 @@ Tras compilar, desde la carpeta del proyecto:
 java -cp target/classes es.ilerna.psp.gmm.Main
 ```
 
+## Tests
+
+Tests de JUnit 5 del Módulo 07 (cuentas exactas de las pruebas 01-08 del banco,
+validaciones de los procesos y comprobación de todo el banco 01-10):
+
+```bash
+mvn test
+```
+
 ## Estructura
 
 ```
@@ -40,7 +49,10 @@ src/main/java/es/ilerna/psp/gmm/
 │                       ProcesadorFichero)
 ├── bernstein/         Módulo 06: condiciones de Bernstein, matriz y grafo de dependencias
 ├── planificacion/     Módulo 07: simulador de planificación de CPU
+│                      (FCFS, SJF, SRTF, Round Robin, prioridades con y sin expropiación,
+│                       Gantt, métricas, comparador y banco de pruebas 01-10)
 └── util/              Utilidades comunes (teclado, SO, lanzador de procesos)
+src/test/java/         Tests de JUnit 5 (Módulo 07)
 datos/                 Ficheros de entrada (texto_prueba.txt, UTF-8, Módulo 05)
 resultados/            Ficheros generados por los procesos (Módulos 04 y 05: Resultado_X.txt, Errores_X.txt)
 logs/                  Registros de ejecución (historial_ejecuciones.log, errores_procesos.log)
@@ -58,5 +70,5 @@ docs/                  Memoria técnica
 | 4 | Gestión de entrada/salida y logs | Hecho |
 | 5 | Procesamiento paralelo de ficheros | Hecho |
 | 6 | Análisis de dependencias de Bernstein | Hecho |
-| 7 | Simulador de planificación de CPU | Pendiente |
+| 7 | Simulador de planificación de CPU | Hecho |
 | 8 | Consultar registros de ejecución | Hecho |

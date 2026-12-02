@@ -3,6 +3,7 @@ package es.ilerna.psp.gmm;
 import es.ilerna.psp.gmm.bernstein.AnalizadorBernstein;
 import es.ilerna.psp.gmm.comunicacion.GestorEntradaSalida;
 import es.ilerna.psp.gmm.entorno.MonitorEntorno;
+import es.ilerna.psp.gmm.planificacion.SimuladorPlanificacion;
 import es.ilerna.psp.gmm.procesos.ControlProcesos;
 import es.ilerna.psp.gmm.procesos.EjecutorMultiplataforma;
 import es.ilerna.psp.gmm.procesos.HistorialEjecuciones;
@@ -29,6 +30,8 @@ public class Main {
         EjecutorMultiplataforma ejecutor = new EjecutorMultiplataforma();
         // El analizador de Bernstein guarda las tareas introducidas entre visitas al modulo
         AnalizadorBernstein bernstein = new AnalizadorBernstein();
+        // El simulador de planificacion guarda los procesos cargados entre visitas al modulo
+        SimuladorPlanificacion planificacion = new SimuladorPlanificacion();
 
         boolean salir = false;
         while (!salir) {
@@ -58,7 +61,7 @@ public class Main {
                         bernstein.mostrarMenu();
                         break;
                     case 7:
-                        mostrarPendiente("Simulador de planificacion de CPU");
+                        planificacion.mostrarMenu();
                         break;
                     case 8:
                         HistorialEjecuciones.mostrar();
@@ -72,8 +75,8 @@ public class Main {
                 }
 
                 // Tras cada módulo se espera al usuario antes de volver a pintar el menú
-                // (las opciones 2 a 6 tienen su propio menú con su propia pausa)
-                if (opcion == 1 || opcion >= 7) {
+                // (las opciones 2 a 7 tienen su propio menú con su propia pausa)
+                if (opcion == 1 || opcion == 8) {
                     Teclado.pausar();
                 }
 
@@ -118,18 +121,5 @@ public class Main {
         System.out.println("[8] Consultar registros de ejecucion");
         System.out.println("[0] Salir");
         System.out.println();
-    }
-
-    /**
-     * Aviso para los módulos que todavía no están implementados.
-     *
-     * @param nombreModulo nombre que se muestra al usuario
-     */
-    private static void mostrarPendiente(String nombreModulo) {
-        System.out.println("----------------------------------------------------");
-        System.out.println(" " + nombreModulo);
-        System.out.println("----------------------------------------------------");
-        System.out.println(" [i] Este modulo esta pendiente de implementacion.");
-        System.out.println("     Estara disponible en una proxima version.");
     }
 }

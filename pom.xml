@@ -21,12 +21,29 @@
         <clase.principal>es.ilerna.psp.gmm.Main</clase.principal>
     </properties>
 
+    <dependencies>
+        <!-- JUnit 5 solo para los tests (src/test/java) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
+            </plugin>
+
+            <!-- Ejecuta los tests de JUnit 5 con: mvn test -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
             </plugin>
 
             <!-- Permite ejecutar el jar con: java -jar target/gmm-java-1.0.jar -->
