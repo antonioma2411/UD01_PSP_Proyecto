@@ -172,7 +172,6 @@ vez. También probé una vocal no válida, que termina con código 1 y escribe `
 
 ![Módulo 05 en Windows](../evidencias/capturas/02_modulo5_concurrente_windows.png)
 
-*Figura 1. Módulo 05 en Windows.*
 
 En el Módulo 06 usé el ejemplo P1: a = x + y, P2: b = z * 2, P3: c = a + b, P4: a = z - 1. P1 y P2
 son compatibles, P3 depende de los dos por RAW, y P4 choca con P1 (WAW) y con P3 (WAR). Por eso se
@@ -180,7 +179,6 @@ pueden hacer en tres pasos (P1 y P2 a la vez, luego P3 y luego P4) en lugar de c
 
 ![Módulo 06](../evidencias/capturas/05_modulo6_matriz_grafo_windows.png)
 
-*Figura 2. Matriz de compatibilidad y grafo del Módulo 06.*
 
 ## 7. Comparativa de ejecución en Windows y Linux
 
@@ -211,7 +209,6 @@ error.
 
 ![Linux](../evidencias/capturas/06_linux_entorno_y_modulo5.png)
 
-*Figura 3. Versión de Java y Módulo 05 en Linux.*
 
 ## 8. Resultados de los ejercicios de planificación
 
@@ -268,7 +265,6 @@ espera media pasaría de 9,75 a 10,00.
 
 ![Prueba 08](../evidencias/capturas/03_modulo7_prueba08_srtf_windows.png)
 
-*Figura 4. Prueba 08 en el simulador, con el contraste con el cálculo a mano.*
 
 Comparando los resultados: SJF mejora la espera frente a FCFS (4,00 frente a 4,75 en la 02), pero
 un proceso largo puede quedarse esperando mucho. Round Robin da muy buena primera respuesta pero
