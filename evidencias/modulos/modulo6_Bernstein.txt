@@ -1,0 +1,235 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 06. ANALIZADOR DE DEPENDENCIAS DE BERNSTEIN
+====================================================
+ Tareas cargadas: 0
+[1] Introducir tareas (M6.1)
+[2] Cargar ejemplo precargado de 4 tareas
+[3] Ver las tareas actuales
+[4] Diagnostico por parejas (M6.2 y M6.3)
+[5] Matriz de compatibilidad (M6.4)
+[6] Grafo de dependencias (M6.5)
+[7] Informe completo (todo lo anterior)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Ejemplo cargado (4 tareas).
+----------------------------------------------------
+ Tareas (en orden de referencia)
+----------------------------------------------------
+  1. P1: L(P1) = {x, y}  E(P1) = {a}   [a = x + y]
+  2. P2: L(P2) = {z}  E(P2) = {b}   [b = z * 2]
+  3. P3: L(P3) = {a, b}  E(P3) = {c}   [c = a + b]
+  4. P4: L(P4) = {z}  E(P4) = {a}   [a = z - 1]
+
+Pulse ENTER para continuar...====================================================
+ MODULO 06. ANALIZADOR DE DEPENDENCIAS DE BERNSTEIN
+====================================================
+ Tareas cargadas: 4
+[1] Introducir tareas (M6.1)
+[2] Cargar ejemplo precargado de 4 tareas
+[3] Ver las tareas actuales
+[4] Diagnostico por parejas (M6.2 y M6.3)
+[5] Matriz de compatibilidad (M6.4)
+[6] Grafo de dependencias (M6.5)
+[7] Informe completo (todo lo anterior)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+----------------------------------------------------
+ Tareas (en orden de referencia)
+----------------------------------------------------
+  1. P1: L(P1) = {x, y}  E(P1) = {a}   [a = x + y]
+  2. P2: L(P2) = {z}  E(P2) = {b}   [b = z * 2]
+  3. P3: L(P3) = {a, b}  E(P3) = {c}   [c = a + b]
+  4. P4: L(P4) = {z}  E(P4) = {a}   [a = z - 1]
+
+====================================================
+ DIAGNOSTICO POR PAREJAS (condiciones de Bernstein)
+====================================================
+ Para Pi antes que Pj, pueden ir en paralelo si se cumplen las 3:
+   C1: E(Pi) inter L(Pj) = {}   (si falla -> RAW, lectura tras escritura)
+   C2: L(Pi) inter E(Pj) = {}   (si falla -> WAR, escritura tras lectura)
+   C3: E(Pi) inter E(Pj) = {}   (si falla -> WAW, escritura tras escritura)
+
+----------------------------------------------------
+ P1 -> P2   (P1 va antes que P2)
+----------------------------------------------------
+  C1: E(P1) inter L(P2) = {a} inter {z} = {}
+      Se cumple.
+  C2: L(P1) inter E(P2) = {x, y} inter {b} = {}
+      Se cumple.
+  C3: E(P1) inter E(P2) = {a} inter {b} = {}
+      Se cumple.
+  => COMPATIBLES: se cumplen las 3 condiciones; pueden ejecutarse en paralelo.
+
+----------------------------------------------------
+ P1 -> P3   (P1 va antes que P3)
+----------------------------------------------------
+  C1: E(P1) inter L(P3) = {a} inter {a, b} = {a}
+      NO se cumple -> RAW: P3 lee {a} despues de que P1 lo escriba.
+  C2: L(P1) inter E(P3) = {x, y} inter {c} = {}
+      Se cumple.
+  C3: E(P1) inter E(P3) = {a} inter {c} = {}
+      Se cumple.
+  => INCOMPATIBLES (RAW): P3 debe esperar a que termine P1.
+
+----------------------------------------------------
+ P1 -> P4   (P1 va antes que P4)
+----------------------------------------------------
+  C1: E(P1) inter L(P4) = {a} inter {z} = {}
+      Se cumple.
+  C2: L(P1) inter E(P4) = {x, y} inter {a} = {}
+      Se cumple.
+  C3: E(P1) inter E(P4) = {a} inter {a} = {a}
+      NO se cumple -> WAW: P1 y P4 escriben {a}; el valor final depende de quien escriba el ultimo.
+  => INCOMPATIBLES (WAW): P4 debe esperar a que termine P1.
+
+----------------------------------------------------
+ P2 -> P3   (P2 va antes que P3)
+----------------------------------------------------
+  C1: E(P2) inter L(P3) = {b} inter {a, b} = {b}
+      NO se cumple -> RAW: P3 lee {b} despues de que P2 lo escriba.
+  C2: L(P2) inter E(P3) = {z} inter {c} = {}
+      Se cumple.
+  C3: E(P2) inter E(P3) = {b} inter {c} = {}
+      Se cumple.
+  => INCOMPATIBLES (RAW): P3 debe esperar a que termine P2.
+
+----------------------------------------------------
+ P2 -> P4   (P2 va antes que P4)
+----------------------------------------------------
+  C1: E(P2) inter L(P4) = {b} inter {z} = {}
+      Se cumple.
+  C2: L(P2) inter E(P4) = {z} inter {a} = {}
+      Se cumple.
+  C3: E(P2) inter E(P4) = {b} inter {a} = {}
+      Se cumple.
+  => COMPATIBLES: se cumplen las 3 condiciones; pueden ejecutarse en paralelo.
+
+----------------------------------------------------
+ P3 -> P4   (P3 va antes que P4)
+----------------------------------------------------
+  C1: E(P3) inter L(P4) = {c} inter {z} = {}
+      Se cumple.
+  C2: L(P3) inter E(P4) = {a, b} inter {a} = {a}
+      NO se cumple -> WAR: P4 escribe {a} que P3 necesita leer antes.
+  C3: E(P3) inter E(P4) = {c} inter {a} = {}
+      Se cumple.
+  => INCOMPATIBLES (WAR): P4 debe esperar a que termine P3.
+
+ Parejas analizadas: 6 | Compatibles: 2 | Incompatibles: 4
+
+ [i] Nota: este es un modelo ESTATICO de dependencias. Solo mira que
+     variables lee y escribe cada tarea segun lo indicado. No garantiza por
+     si solo la ausencia de problemas de concurrencia en una aplicacion real
+     (accesos por punteros/referencias, ficheros, E/S, recursos compartidos,
+     bloqueos o condiciones de carrera que dependen de la ejecucion).
+
+====================================================
+ MATRIZ DE COMPATIBILIDAD
+====================================================
+            P1          P2          P3          P4          
+P1          -           OK          RAW         WAW         
+P2          OK          -           RAW         OK          
+P3          RAW         RAW         -           WAR         
+P4          WAW         OK          WAR         -           
+
+ Leyenda: OK = compatibles (paralelo posible) | RAW/WAR/WAW = incompatibles
+
+ Parejas compatibles:
+   P1 || P2
+   P2 || P4
+ Parejas incompatibles:
+   P1 x P3  -> RAW por RAW{a}
+   P1 x P4  -> WAW por WAW{a}
+   P2 x P3  -> RAW por RAW{b}
+   P3 x P4  -> WAR por WAR{a}
+
+====================================================
+ GRAFO DE DEPENDENCIAS
+====================================================
+ Orden de referencia: P1 -> P2 -> P3 -> P4
+
+ Aristas (la flecha va de la tarea que debe ir antes a la que espera):
+   P1 --[RAW{a}]--> P3
+   P1 --[WAW{a}]--> P4
+   P2 --[RAW{b}]--> P3
+   P3 --[WAR{a}]--> P4
+
+ Cada tarea debe esperar a:
+   P1 <- nadie (puede empezar al principio)
+   P2 <- nadie (puede empezar al principio)
+   P3 <- P1, P2
+   P4 <- P1, P3
+
+ Esquema por niveles (las tareas de un mismo nivel pueden ir en paralelo):
+   Nivel 1:  P1 || P2
+              |
+              v
+   Nivel 2:  P3
+              |
+              v
+   Nivel 3:  P4
+
+ Se necesitan 3 paso(s) en lugar de 4 si todo fuera secuencial.
+
+ [i] Nota: este es un modelo ESTATICO de dependencias. Solo mira que
+     variables lee y escribe cada tarea segun lo indicado. No garantiza por
+     si solo la ausencia de problemas de concurrencia en una aplicacion real
+     (accesos por punteros/referencias, ficheros, E/S, recursos compartidos,
+     bloqueos o condiciones de carrera que dependen de la ejecucion).
+
+Pulse ENTER para continuar...====================================================
+ MODULO 06. ANALIZADOR DE DEPENDENCIAS DE BERNSTEIN
+====================================================
+ Tareas cargadas: 4
+[1] Introducir tareas (M6.1)
+[2] Cargar ejemplo precargado de 4 tareas
+[3] Ver las tareas actuales
+[4] Diagnostico por parejas (M6.2 y M6.3)
+[5] Matriz de compatibilidad (M6.4)
+[6] Grafo de dependencias (M6.5)
+[7] Informe completo (todo lo anterior)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

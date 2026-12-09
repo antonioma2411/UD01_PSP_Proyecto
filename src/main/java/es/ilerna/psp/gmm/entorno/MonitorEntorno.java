@@ -139,7 +139,7 @@ public class MonitorEntorno {
 
         for (int i = 0; i < variables.size(); i++) {
             String nombre = variables.get(i);
-            String valor = entorno.get(nombre);   // devuelve null si no existe
+            String valor = buscarVariable(entorno, nombre);   // null si no existe
             if (valor == null || valor.isEmpty()) {
                 valor = "(no definida)";
             }
@@ -149,7 +149,7 @@ public class MonitorEntorno {
 
         // PATH se muestra aparte, una carpeta por línea, porque suele ser muy largo
         System.out.println();
-        String path = entorno.get("PATH");
+        String path = buscarVariable(entorno, "PATH");
         if (path == null || path.isEmpty()) {
             System.out.println("  PATH -> (no definida)");
         } else {
@@ -159,6 +159,28 @@ public class MonitorEntorno {
                 System.out.println("      [" + (i + 1) + "] " + carpetas[i]);
             }
         }
+    }
+
+    /**
+     * Busca una variable de entorno sin distinguir mayúsculas y minúsculas.
+     * En Windows la variable se llama "Path" y el mapa de ProcessBuilder.environment()
+     * sí distingue mayúsculas, así que entorno.get("PATH") devolvería null.
+     *
+     * @param entorno variables de entorno
+     * @param nombre  nombre de la variable buscada
+     * @return su valor, o null si no existe
+     */
+    private String buscarVariable(Map<String, String> entorno, String nombre) {
+        String valor = entorno.get(nombre);
+        if (valor != null) {
+            return valor;
+        }
+        for (String clave : entorno.keySet()) {
+            if (clave.equalsIgnoreCase(nombre)) {
+                return entorno.get(clave);
+            }
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------

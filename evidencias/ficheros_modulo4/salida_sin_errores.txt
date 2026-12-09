@@ -1,0 +1,5 @@
+=== Ejecucion del 2026-12-09 15:12:44 (codigo de salida 1) ===
+OUT 1: Empiezo a trabajar.
+OUT 2: Voy a abrir el fichero fichero_que_no_existe_gmm.txt
+OUT 3: Sigo funcionando despues del error.
+OUT 4: Termino.

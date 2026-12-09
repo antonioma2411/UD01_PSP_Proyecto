@@ -1,0 +1,5 @@
+Fichero: texto_prueba.txt
+Vocal: U
+Apariciones: 65907
+Tiempo de recuento: 63 ms
+PID: 7624

@@ -1,0 +1,322 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Listar archivos
+    Comando    : cmd.exe /c dir
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] cmd.exe
+        [1] /c
+        [2] dir
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+    PID        : 6256
+------------------- SALIDA -------------------------
+ El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 3A89-9135
+
+ Directorio de C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+
+09/12/2026  15:11    <DIR>          .
+25/11/2026  16:04    <DIR>          ..
+27/11/2026  15:12               398 .gitignore
+27/11/2026  15:14    <DIR>          datos
+25/11/2026  15:53    <DIR>          docs
+09/12/2026  15:12    <DIR>          evidencias
+27/11/2026  15:13    <DIR>          logs
+02/12/2026  16:17             3.206 pom.xml
+02/12/2026  16:19             2.867 README.md
+27/11/2026  15:13    <DIR>          resultados
+25/11/2026  15:53    <DIR>          src
+09/12/2026  15:11    <DIR>          target
+               3 archivos          6.471 bytes
+               9 dirs  326.673.063.936 bytes libres
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Obtener nombre del equipo
+    Comando    : hostname
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] hostname
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+    PID        : 9072
+------------------- SALIDA -------------------------
+A-128-PC17N
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Consultar version de Java
+    Comando    : "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe" -version
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe
+        [1] -version
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+    PID        : 2124
+------------------- SALIDA -------------------------
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16142612 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16142612 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Se lanzara es.ilerna.psp.gmm.worker.ProgramaAuxiliar como proceso hijo.
+Nombre que recibira como argumento (puede tener espacios): Codigo de salida que devolvera (0-255): 
+>>> Operacion: Ejecutar clase Java auxiliar
+    Comando    : "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe" -cp C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\target\classes es.ilerna.psp.gmm.worker.ProgramaAuxiliar "Ana Garcia" 3
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe
+        [1] -cp
+        [2] C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\target\classes
+        [3] es.ilerna.psp.gmm.worker.ProgramaAuxiliar
+        [4] Ana Garcia
+        [5] 3
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+    PID        : 11908
+------------------- SALIDA -------------------------
+[ProgramaAuxiliar] Hola, Ana Garcia.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = Ana Garcia
+    args[1] = 3
+[ProgramaAuxiliar] Termino con System.exit(3).
+----------------------------------------------------
+[ERROR TIPO 2] El proceso se inicio correctamente, pero termino con codigo de error: 3
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Directorio actual: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+Nueva ruta (ENTER para no cambiar): [OK] Nuevo directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Listar archivos
+    Comando    : cmd.exe /c dir
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] cmd.exe
+        [1] /c
+        [2] dir
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+    PID        : 3616
+------------------- SALIDA -------------------------
+ El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 3A89-9135
+
+ Directorio de C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+
+27/11/2026  15:14    <DIR>          .
+09/12/2026  15:11    <DIR>          ..
+25/11/2026  15:53    <DIR>          planificacion
+27/11/2026  15:09         2.099.638 texto_prueba.txt
+               1 archivos      2.099.638 bytes
+               3 dirs  326.435.807.232 bytes libres
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+####################################################
+ CASO 1: programa que NO PUEDE INICIARSE
+ Se intenta ejecutar un fichero de texto como si fuera un programa.
+####################################################
+>>> Operacion: Ejecutar un fichero que no es un programa
+    Comando    : C:\Users\ANTONI~1\AppData\Local\Temp\gmm_no_ejecutable12312348996828293597.txt
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] C:\Users\ANTONI~1\AppData\Local\Temp\gmm_no_ejecutable12312348996828293597.txt
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+
+[ERROR TIPO 1] El programa no ha podido iniciarse.
+               Motivo: Cannot run program "C:\Users\ANTONI~1\AppData\Local\Temp\gmm_no_ejecutable12312348996828293597.txt" (in directory "C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos"): CreateProcess error=193, %1 no es una aplicación Win32 válida
+
+####################################################
+ CASO 2: proceso que arranca pero DEVUELVE UN ERROR
+ ProgramaAuxiliar termina con System.exit(3).
+####################################################
+>>> Operacion: Clase auxiliar con codigo de error
+    Comando    : "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe" -cp C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\target\classes es.ilerna.psp.gmm.worker.ProgramaAuxiliar "prueba de error" 3
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin\java.exe
+        [1] -cp
+        [2] C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\target\classes
+        [3] es.ilerna.psp.gmm.worker.ProgramaAuxiliar
+        [4] prueba de error
+        [5] 3
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+    PID        : 19168
+------------------- SALIDA -------------------------
+[ProgramaAuxiliar] Hola, prueba de error.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = prueba de error
+    args[1] = 3
+[ProgramaAuxiliar] Termino con System.exit(3).
+----------------------------------------------------
+[ERROR TIPO 2] El proceso se inicio correctamente, pero termino con codigo de error: 3
+
+####################################################
+ CASO 3: comando NO DISPONIBLE en este sistema operativo
+ Se pide un comando propio del otro sistema operativo.
+####################################################
+>>> Operacion: Comando de otro sistema operativo
+    Comando    : ifconfig
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] ifconfig
+    Directorio : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+
+[ERROR TIPO 3] Comando no disponible en este sistema operativo.
+               No se encuentra 'ifconfig' en el PATH ni como fichero.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Windows
+ Directorio de trabajo: C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto\datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

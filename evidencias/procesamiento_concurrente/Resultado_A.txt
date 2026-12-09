@@ -1,0 +1,5 @@
+Fichero: texto_prueba.txt
+Vocal: A
+Apariciones: 171630
+Tiempo de recuento: 69 ms
+PID: 7264

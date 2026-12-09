@@ -1,0 +1,41 @@
+TIEMPOS DEL PROCESAMIENTO CONCURRENTE (Modulo 05)
+Extraido de la ejecucion real guardada en evidencias/modulos/modulo5_Procesamiento_paralelo.txt
+Equipo: Windows, Java 21, 12 nucleos. Fichero datos/texto_prueba.txt (2,0 MB, UTF-8)
+
+--- Ejecucion SECUENCIAL (lanzar y esperar uno a uno) ---
+  VOCAL  PID     CODIGO   APARICIONES   REFERENCIA    TIEMPO  ESTADO
+  A      9584    0             171630       171630    168 ms  Finalizado
+  E      17000   0             226550       226550    159 ms  Finalizado
+  I      7136    0              94737        94737    178 ms  Finalizado
+  O      2120    0             151033       151033    161 ms  Finalizado
+  U      2440    0              65907        65907    161 ms  Finalizado
+
+--- Ejecucion CONCURRENTE (lanzar los 5 y despues esperar) ---
+  VOCAL  PID     CODIGO   APARICIONES   REFERENCIA    TIEMPO  ESTADO
+  A      7264    0             171630       171630    248 ms  Finalizado
+  E      13132   0             226550       226550    246 ms  Finalizado
+  I      8760    0              94737        94737    245 ms  Finalizado
+  O      14688   0             151033       151033    243 ms  Finalizado
+  U      7624    0              65907        65907    242 ms  Finalizado
+
+====================================================
+ANALISIS DEL FICHERO
+
+Fichero: texto_prueba.txt
+Procesos lanzados: 5 (en cada modalidad)
+
+A -> Resultado_A.txt | Finalizado
+E -> Resultado_E.txt | Finalizado
+I -> Resultado_I.txt | Finalizado
+O -> Resultado_O.txt | Finalizado
+U -> Resultado_U.txt | Finalizado
+
+Tiempo secuencial: 873,7 ms
+Tiempo concurrente: 257,4 ms
+
+Total de vocales (referencia secuencial): 709857
+Total de vocales (procesos secuenciales): 709857
+Total de vocales (procesos concurrentes):  709857
+Verificacion: el recuento de los procesos COINCIDE con la referencia.
+
+Estado de la operacion: COMPLETADA

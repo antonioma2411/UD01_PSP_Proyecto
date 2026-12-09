@@ -1,0 +1,137 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Banco de pruebas (formato: ID(llegada, rafaga) o ID(llegada, rafaga, prioridad)):
+ [1] 01 FCFS
+      P1(0,4), P2(1,3), P3(2,2), P4(3,1)
+ [2] 02 SJF
+      P1(0,7), P2(2,4), P3(4,1), P4(5,4)
+ [3] 03 RR, q=2
+      P1(0,5), P2(1,4), P3(2,2)
+ [4] 04 Prioridades sin expropiacion
+      P1(0,4,3), P2(1,3,1), P3(2,1,4), P4(3,2,2)
+ [5] 05 Prioridades con expropiacion
+      P1(0,7,3), P2(2,4,1), P3(4,3,2)
+ [6] 06 RR, q=3
+      P1(0,9), P2(1,5), P3(2,3), P4(3,5)
+ [7] 07 FCFS frente a SJF
+      P1(0,6), P2(5,2), P3(6,1)
+ [8] 08 SRTF
+      P1(0,10), P2(1,4), P3(2,2), P4(6,1)
+ [9] 09 Propia: FCFS y RR q=2 con CPU inactiva
+      P1(2,3), P2(3,2), P3(10,2)
+ [10] 10 Propia: llegadas simultaneas en t=0
+      P3(0,3,2), P1(0,5,2), P4(0,2,3), P2(0,3,1)
+Elija prueba (1-10): 
+====================================================
+ PRUEBA 04 - Prioridades sin expropiacion
+====================================================
+ Datos:    P1(0,4,3), P2(1,3,1), P3(2,1,4), P4(3,2,2)
+ Objetivo: Comprobar el orden de ejecucion
+
+----------------------------------------------------
+Diagrama de Gantt - Prioridades sin expropiacion
+
+  |  P1  |  P2  |  P4  |  P3  |
+  0      4      7      9      10
+
+  CPU    Inicio    Fin   Observacion
+  P1          0      4   termina
+  P2          4      7   termina
+  P4          7      9   termina
+  P3          9     10   termina
+
+  Tiempo total: 10 | CPU inactiva (IDLE): 0 | Cambios de proceso: 3
+
+Metricas por proceso - Prioridades sin expropiacion
+
+  Proc  Llegada Rafaga  Prio  1a ejec.   Fin | Retorno Espera Respuesta
+  P1          0      4     3         0     4 |       4      0         0
+  P2          1      3     1         4     7 |       6      3         3
+  P3          2      1     4         9    10 |       8      7         7
+  P4          3      2     2         7     9 |       6      4         4
+  MEDIAS                                      |    6,00   3,50      3,50
+
+  Cuentas (para comprobar a mano):
+   P1: retorno = 4 - 0 = 4 | espera = 4 - 4 = 0 | respuesta = 0 - 0 = 0
+   P2: retorno = 7 - 1 = 6 | espera = 6 - 3 = 3 | respuesta = 4 - 1 = 3
+   P3: retorno = 10 - 2 = 8 | espera = 8 - 1 = 7 | respuesta = 9 - 2 = 7
+   P4: retorno = 9 - 3 = 6 | espera = 6 - 2 = 4 | respuesta = 7 - 3 = 4
+   Medias: retorno 24/4 = 6,00 | espera 14/4 = 3,50 | respuesta 14/4 = 3,50
+
+  Retorno   = Fin - Llegada         (todo el tiempo dentro del sistema)
+  Respuesta = 1a ejecucion - Llegada (lo que tarda en entrar en la CPU la PRIMERA vez)
+  Espera    = Retorno - Rafaga       (tiempo total en la cola sin usar la CPU)
+
+  Contraste con el calculo a mano:
+   Gantt a mano:     P1[0-4] P2[4-7] P4[7-9] P3[9-10]
+   Gantt simulador:  P1[0-4] P2[4-7] P4[7-9] P3[9-10]
+   A mano:     retorno 24/4=6,00  espera 14/4=3,50  respuesta 14/4=3,50
+   Simulador:  retorno 24/4=6,00  espera 14/4=3,50  respuesta 14/4=3,50
+   Resultado: COINCIDE
+
+Pulse ENTER para continuar...====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

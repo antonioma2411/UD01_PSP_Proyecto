@@ -1,0 +1,1 @@
+Los ficheros Errores_A..U.txt estan vacios porque ningun proceso tuvo errores. Errores_X.txt es la prueba de error controlado (opcion [4] del modulo 5).

@@ -1,0 +1,186 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Banco de pruebas (formato: ID(llegada, rafaga) o ID(llegada, rafaga, prioridad)):
+ [1] 01 FCFS
+      P1(0,4), P2(1,3), P3(2,2), P4(3,1)
+ [2] 02 SJF
+      P1(0,7), P2(2,4), P3(4,1), P4(5,4)
+ [3] 03 RR, q=2
+      P1(0,5), P2(1,4), P3(2,2)
+ [4] 04 Prioridades sin expropiacion
+      P1(0,4,3), P2(1,3,1), P3(2,1,4), P4(3,2,2)
+ [5] 05 Prioridades con expropiacion
+      P1(0,7,3), P2(2,4,1), P3(4,3,2)
+ [6] 06 RR, q=3
+      P1(0,9), P2(1,5), P3(2,3), P4(3,5)
+ [7] 07 FCFS frente a SJF
+      P1(0,6), P2(5,2), P3(6,1)
+ [8] 08 SRTF
+      P1(0,10), P2(1,4), P3(2,2), P4(6,1)
+ [9] 09 Propia: FCFS y RR q=2 con CPU inactiva
+      P1(2,3), P2(3,2), P3(10,2)
+ [10] 10 Propia: llegadas simultaneas en t=0
+      P3(0,3,2), P1(0,5,2), P4(0,2,3), P2(0,3,1)
+Elija prueba (1-10): 
+====================================================
+ PRUEBA 02 - SJF
+====================================================
+ Datos:    P1(0,7), P2(2,4), P3(4,1), P4(5,4)
+ Objetivo: Comparar espera media con FCFS
+
+----------------------------------------------------
+Diagrama de Gantt - SJF
+
+  |  P1  |  P3  |  P2  |  P4  |
+  0      7      8      12     16
+
+  CPU    Inicio    Fin   Observacion
+  P1          0      7   termina
+  P3          7      8   termina
+  P2          8     12   termina
+  P4         12     16   termina
+
+  Tiempo total: 16 | CPU inactiva (IDLE): 0 | Cambios de proceso: 3
+
+Metricas por proceso - SJF
+
+  Proc  Llegada Rafaga  Prio  1a ejec.   Fin | Retorno Espera Respuesta
+  P1          0      7     1         0     7 |       7      0         0
+  P2          2      4     1         8    12 |      10      6         6
+  P3          4      1     1         7     8 |       4      3         3
+  P4          5      4     1        12    16 |      11      7         7
+  MEDIAS                                      |    8,00   4,00      4,00
+
+  Cuentas (para comprobar a mano):
+   P1: retorno = 7 - 0 = 7 | espera = 7 - 7 = 0 | respuesta = 0 - 0 = 0
+   P2: retorno = 12 - 2 = 10 | espera = 10 - 4 = 6 | respuesta = 8 - 2 = 6
+   P3: retorno = 8 - 4 = 4 | espera = 4 - 1 = 3 | respuesta = 7 - 4 = 3
+   P4: retorno = 16 - 5 = 11 | espera = 11 - 4 = 7 | respuesta = 12 - 5 = 7
+   Medias: retorno 32/4 = 8,00 | espera 16/4 = 4,00 | respuesta 16/4 = 4,00
+
+  Retorno   = Fin - Llegada         (todo el tiempo dentro del sistema)
+  Respuesta = 1a ejecucion - Llegada (lo que tarda en entrar en la CPU la PRIMERA vez)
+  Espera    = Retorno - Rafaga       (tiempo total en la cola sin usar la CPU)
+
+  Contraste con el calculo a mano:
+   Gantt a mano:     P1[0-7] P3[7-8] P2[8-12] P4[12-16]
+   Gantt simulador:  P1[0-7] P3[7-8] P2[8-12] P4[12-16]
+   A mano:     retorno 32/4=8,00  espera 16/4=4,00  respuesta 16/4=4,00
+   Simulador:  retorno 32/4=8,00  espera 16/4=4,00  respuesta 16/4=4,00
+   Resultado: COINCIDE
+
+----------------------------------------------------
+Diagrama de Gantt - FCFS
+
+  |  P1  |  P2  |  P3  |  P4  |
+  0      7      11     12     16
+
+  CPU    Inicio    Fin   Observacion
+  P1          0      7   termina
+  P2          7     11   termina
+  P3         11     12   termina
+  P4         12     16   termina
+
+  Tiempo total: 16 | CPU inactiva (IDLE): 0 | Cambios de proceso: 3
+
+Metricas por proceso - FCFS
+
+  Proc  Llegada Rafaga  Prio  1a ejec.   Fin | Retorno Espera Respuesta
+  P1          0      7     1         0     7 |       7      0         0
+  P2          2      4     1         7    11 |       9      5         5
+  P3          4      1     1        11    12 |       8      7         7
+  P4          5      4     1        12    16 |      11      7         7
+  MEDIAS                                      |    8,75   4,75      4,75
+
+  Cuentas (para comprobar a mano):
+   P1: retorno = 7 - 0 = 7 | espera = 7 - 7 = 0 | respuesta = 0 - 0 = 0
+   P2: retorno = 11 - 2 = 9 | espera = 9 - 4 = 5 | respuesta = 7 - 2 = 5
+   P3: retorno = 12 - 4 = 8 | espera = 8 - 1 = 7 | respuesta = 11 - 4 = 7
+   P4: retorno = 16 - 5 = 11 | espera = 11 - 4 = 7 | respuesta = 12 - 5 = 7
+   Medias: retorno 35/4 = 8,75 | espera 19/4 = 4,75 | respuesta 19/4 = 4,75
+
+  Retorno   = Fin - Llegada         (todo el tiempo dentro del sistema)
+  Respuesta = 1a ejecucion - Llegada (lo que tarda en entrar en la CPU la PRIMERA vez)
+  Espera    = Retorno - Rafaga       (tiempo total en la cola sin usar la CPU)
+
+  Contraste con el calculo a mano:
+   Gantt a mano:     P1[0-7] P2[7-11] P3[11-12] P4[12-16]
+   Gantt simulador:  P1[0-7] P2[7-11] P3[11-12] P4[12-16]
+   A mano:     retorno 35/4=8,75  espera 19/4=4,75  respuesta 19/4=4,75
+   Simulador:  retorno 35/4=8,75  espera 19/4=4,75  respuesta 19/4=4,75
+   Resultado: COINCIDE
+
+----------------------------------------------------
+Comparacion de los algoritmos de esta prueba:
+  Algoritmo                          Espera  Retorno  Respuesta  Cambios
+  ----------------------------------------------------------------------
+  SJF                                  4,00     8,00       4,00        3
+  FCFS                                 4,75     8,75       4,75        3
+  (Espera, Retorno y Respuesta son medias; Cambios = cambios de proceso en la CPU)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

@@ -1,0 +1,5 @@
+Fichero: texto_prueba.txt
+Vocal: E
+Apariciones: 226550
+Tiempo de recuento: 71 ms
+PID: 13132

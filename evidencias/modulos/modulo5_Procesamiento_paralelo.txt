@@ -1,0 +1,136 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 05. PROCESAMIENTO PARALELO DE FICHEROS
+====================================================
+[1] Analizar el fichero de prueba (datos\texto_prueba.txt)
+[2] Analizar otro fichero (indicar ruta)
+[3] Generar un fichero grande y analizarlo
+[4] Prueba de error controlado (vocal no valida -> Errores_X.txt)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+====================================================
+ Fichero: datos\texto_prueba.txt (2,0 MB)
+ Nucleos disponibles: 12
+====================================================
+
+--- Ejecucion SECUENCIAL (lanzar y esperar uno a uno) ---
+  VOCAL  PID     CODIGO   APARICIONES   REFERENCIA    TIEMPO  ESTADO
+  A      9584    0             171630       171630    168 ms  Finalizado
+  E      17000   0             226550       226550    159 ms  Finalizado
+  I      7136    0              94737        94737    178 ms  Finalizado
+  O      2120    0             151033       151033    161 ms  Finalizado
+  U      2440    0              65907        65907    161 ms  Finalizado
+
+--- Ejecucion CONCURRENTE (lanzar los 5 y despues esperar) ---
+  VOCAL  PID     CODIGO   APARICIONES   REFERENCIA    TIEMPO  ESTADO
+  A      7264    0             171630       171630    248 ms  Finalizado
+  E      13132   0             226550       226550    246 ms  Finalizado
+  I      8760    0              94737        94737    245 ms  Finalizado
+  O      14688   0             151033       151033    243 ms  Finalizado
+  U      7624    0              65907        65907    242 ms  Finalizado
+
+====================================================
+ANALISIS DEL FICHERO
+
+Fichero: texto_prueba.txt
+Procesos lanzados: 5 (en cada modalidad)
+
+A -> Resultado_A.txt | Finalizado
+E -> Resultado_E.txt | Finalizado
+I -> Resultado_I.txt | Finalizado
+O -> Resultado_O.txt | Finalizado
+U -> Resultado_U.txt | Finalizado
+
+Tiempo secuencial: 873,7 ms
+Tiempo concurrente: 257,4 ms
+
+Total de vocales (referencia secuencial): 709857
+Total de vocales (procesos secuenciales): 709857
+Total de vocales (procesos concurrentes):  709857
+Verificacion: el recuento de los procesos COINCIDE con la referencia.
+
+Estado de la operacion: COMPLETADA
+====================================================
+
+----------------------------------------------------
+ Por que el concurrente no siempre es mas rapido
+----------------------------------------------------
+ En esta ejecucion el concurrente ha sido 3,39 veces mas rapido.
+ Los 5 procesos se han solapado en el tiempo usando varios nucleos.
+ Aun asi, nunca sera 5 veces mas rapido, porque:
+  1. Crear un proceso cuesta: cada hijo arranca su propia JVM (memoria,
+     carga de clases...). Con un fichero pequeno ese arranque pesa mas
+     que el propio recuento (este fichero ocupa 2,0 MB).
+  2. Tamano del fichero: cuanto mas grande, mas trabajo util hay que
+     repartir y mas se nota la ganancia (pruebe la opcion [3]).
+  3. Recursos disponibles: hay 12 nucleos. Si hay menos nucleos que procesos, o
+     el equipo esta ocupado, los procesos esperan turno de CPU.
+  4. Los 5 procesos leen el MISMO fichero: compiten por el disco y la
+     memoria. La primera lectura puede ir mas lenta (fichero aun no en cache).
+
+Pulse ENTER para continuar...====================================================
+ MODULO 05. PROCESAMIENTO PARALELO DE FICHEROS
+====================================================
+[1] Analizar el fichero de prueba (datos\texto_prueba.txt)
+[2] Analizar otro fichero (indicar ruta)
+[3] Generar un fichero grande y analizarlo
+[4] Prueba de error controlado (vocal no valida -> Errores_X.txt)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Se lanza ProcesadorFichero con la vocal 'X' (no valida)...
+  Codigo de salida: 1 (1 = argumentos incorrectos)
+  Estado: Error (ver Errores_X.txt)
+  Contenido de resultados\Errores_X.txt:
+    La vocal 'X' no es valida. Use A, E, I, O o U.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 05. PROCESAMIENTO PARALELO DE FICHEROS
+====================================================
+[1] Analizar el fichero de prueba (datos\texto_prueba.txt)
+[2] Analizar otro fichero (indicar ruta)
+[3] Generar un fichero grande y analizarlo
+[4] Prueba de error controlado (vocal no valida -> Errores_X.txt)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

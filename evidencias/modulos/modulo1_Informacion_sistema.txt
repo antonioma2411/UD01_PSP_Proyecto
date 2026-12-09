@@ -1,0 +1,96 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 01. MONITOR DE ENTORNO DEL SISTEMA
+====================================================
+
+--- M1.1 Propiedades del sistema (System.getProperty) ---
+  Sistema operativo         : Windows 11
+  Version del SO            : 10.0
+  Arquitectura              : amd64
+  Version de Java           : 21.0.13.1
+  Fabricante de Java        : Microsoft
+  Directorio de trabajo     : C:\Users\antonioma2411\Desktop\ILERNA\UD01_PSP_Proyecto\UD01_PSP_Proyecto
+  Directorio personal       : C:\Users\antonioma2411
+  Directorio temporal       : C:\Users\ANTONI~1\AppData\Local\Temp\
+
+--- M1.2 Informacion de la JVM (Runtime.getRuntime) ---
+  Procesadores disponibles  : 12
+  Memoria total del heap    : 254,00 MB
+  Memoria libre del heap    : 250,24 MB
+  Memoria usada del heap    : 3,76 MB
+  Memoria maxima de la JVM  : 4046,00 MB
+
+  [i] IMPORTANTE: estas cantidades son la memoria que gestiona la
+      JVM (su heap), NO la memoria RAM total del ordenador.
+
+--- M1.3 Variables de entorno (ProcessBuilder.environment) ---
+  JAVA_HOME -> C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot
+      Carpeta de instalacion de Java
+  TEMP -> C:\Users\ANTONI~1\AppData\Local\Temp
+      Carpeta temporal (Windows)
+  TMP -> C:\Users\ANTONI~1\AppData\Local\Temp
+      Carpeta temporal (Windows)
+  USERNAME -> antonioma2411
+      Usuario (Windows)
+  COMPUTERNAME -> A-128-PC17N
+      Nombre del equipo (Windows)
+
+  PATH -> 15 carpetas (separador ';')
+      [1] C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot\bin
+      [2] C:\WINDOWS\system32
+      [3] C:\WINDOWS
+      [4] C:\WINDOWS\System32\Wbem
+      [5] C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+      [6] C:\WINDOWS\System32\OpenSSH\
+      [7] C:\Users\fperez\.jpm\windows\bin
+      [8] C:\Users\antonioma2411\.jpm\windows\bin
+      [9] C:\Program Files\Docker\Docker\resources\bin
+      [10] C:\Program Files\Git\cmd
+      [11] C:\Users\antonioma2411\AppData\Local\Microsoft\WindowsApps
+      [12] C:\Users\antonioma2411\AppData\Local\Programs\Microsoft VS Code\bin
+      [13] C:\Users\antonioma2411\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim
+      [14] C:\Users\antonioma2411\.local\bin
+      [15] C:\Users\antonioma2411\.dotnet\tools
+
+--- M1.4 Identificacion multiplataforma ---
+  [OK] Sistema Windows detectado.
+       Se usaran comandos de Windows (cmd.exe /c dir, ipconfig...).
+
+Pulse ENTER para continuar...
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Windows
+Version de Java: 21.0.13.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

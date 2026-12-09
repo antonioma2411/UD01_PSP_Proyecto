@@ -1,0 +1,5 @@
+Fichero: texto_prueba.txt
+Vocal: I
+Apariciones: 94737
+Tiempo de recuento: 67 ms
+PID: 8760
