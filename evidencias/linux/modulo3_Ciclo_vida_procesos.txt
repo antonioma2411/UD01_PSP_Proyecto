@@ -1,0 +1,287 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ 1/7 Proceso correcto: nombre del equipo
+####################################################
+  Comando : hostname
+gmm-linux
+  PID     : 149  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 149 | 17:33:35.528 -> 17:33:35.549 (20 ms)
+
+####################################################
+ 2/7 Proceso correcto: version de Java
+####################################################
+  Comando : java -version
+  PID     : 151  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 151 | 17:33:35.570 -> 17:33:35.596 (25 ms)
+
+####################################################
+ 3/7 Clase Java auxiliar que termina con System.exit(0)
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProgramaAuxiliar bateria 0
+  PID     : 168  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+[ProgramaAuxiliar] Hola, bateria.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = bateria
+    args[1] = 0
+[ProgramaAuxiliar] Termino con System.exit(0).
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 168 | 17:33:35.600 -> 17:33:35.656 (55 ms)
+
+####################################################
+ 4/7 Ejecutable inexistente
+####################################################
+  Comando : programa_inexistente_gmm
+  [ERROR] No se ha podido iniciar el proceso: Cannot run program "programa_inexistente_gmm": Exec failed, error: 2 (No such file or directory) 
+  ---------------------------------------------------
+  RESULTADO -> estado ERROR | codigo - | PID - | 17:33:35.660 -> 17:33:35.662 (1 ms)
+
+####################################################
+ 5/7 Comando del sistema con codigo de salida distinto de 0
+####################################################
+  Comando : ls carpeta_inexistente_gmm
+  PID     : 187  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+ls: cannot access 'carpeta_inexistente_gmm': No such file or directory
+  ---------------------------------------------------
+  RESULTADO -> estado ERROR | codigo 2 | PID 187 | 17:33:35.666 -> 17:33:35.669 (2 ms)
+
+####################################################
+ 6/7 Clase Java auxiliar que termina con System.exit(4)
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProgramaAuxiliar bateria 4
+  PID     : 188  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+[ProgramaAuxiliar] Hola, bateria.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = bateria
+    args[1] = 4
+[ProgramaAuxiliar] Termino con System.exit(4).
+  ---------------------------------------------------
+  RESULTADO -> estado ERROR | codigo 4 | PID 188 | 17:33:35.672 -> 17:33:35.728 (55 ms)
+
+####################################################
+ 7/7 Proceso que supera el tiempo maximo (3 s)
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 30
+  PID     : 206  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(3, SECONDS): espero como maximo 3 s...
+[ProcesoLento] Empiezo. Voy a tardar 30 segundo(s).
+[ProcesoLento] ... segundo 1 de 30
+[ProcesoLento] ... segundo 2 de 30
+  ---------------------------------------------------
+  [AVISO] El proceso PID 206 sigue ejecutandose tras 3 s. Se ha superado el tiempo maximo.
+  Paso 1: destroy() -> se pide al proceso que termine.
+  Paso 2: espero 2 s a que se cierre...
+  Paso 3: no hace falta destroyForcibly(), ya ha terminado.
+  Paso 4: confirmacion -> isAlive() = false
+  ---------------------------------------------------
+  RESULTADO -> estado TIMEOUT | codigo 143 | PID 206 | 17:33:35.732 -> 17:33:38.755 (3022 ms)
+
+=============== RESUMEN DE LA BATERIA ===============
+  1. COMPLETADO codigo 0        20 ms  hostname
+  2. COMPLETADO codigo 0        25 ms  java -version
+  3. COMPLETADO codigo 0        55 ms  java -cp <classpath> es.ilerna.psp.gmm.worker.ProgramaAuxiliar bateria 0
+  4. ERROR      codigo -         1 ms  programa_inexistente_gmm
+  5. ERROR      codigo 2         2 ms  ls carpeta_inexistente_gmm
+  6. ERROR      codigo 4        55 ms  java -cp <classpath> es.ilerna.psp.gmm.worker.ProgramaAuxiliar bateria 4
+  7. TIMEOUT    codigo 143    3022 ms  java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 30
+  (todo queda guardado en la opcion [8] del menu principal)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ waitFor() sin limite: el padre espera lo que haga falta
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 3
+  PID     : 225  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(): espero sin limite de tiempo...
+[ProcesoLento] Empiezo. Voy a tardar 3 segundo(s).
+[ProcesoLento] ... segundo 1 de 3
+[ProcesoLento] ... segundo 2 de 3
+[ProcesoLento] ... segundo 3 de 3
+[ProcesoLento] He terminado a tiempo. System.exit(0).
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 225 | 17:33:38.765 -> 17:33:41.836 (3071 ms)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ waitFor(10, SECONDS): el proceso acaba antes del limite
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 2
+  PID     : 243  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(10, SECONDS): espero como maximo 10 s...
+[ProcesoLento] Empiezo. Voy a tardar 2 segundo(s).
+[ProcesoLento] ... segundo 1 de 2
+[ProcesoLento] ... segundo 2 de 2
+[ProcesoLento] He terminado a tiempo. System.exit(0).
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 243 | 17:33:41.847 -> 17:33:43.913 (2065 ms)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ Comprobar que el proceso ha terminado antes de usar exitValue()
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 3
+  PID     : 261  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [!] exitValue() con el proceso vivo lanza IllegalThreadStateException.
+  [i] isAlive() = true -> todavia no puedo pedir exitValue(). Espero 1 s.
+[ProcesoLento] Empiezo. Voy a tardar 3 segundo(s).
+  [i] isAlive() = true -> todavia no puedo pedir exitValue(). Espero 1 s.
+[ProcesoLento] ... segundo 1 de 3
+  [i] isAlive() = true -> todavia no puedo pedir exitValue(). Espero 1 s.
+[ProcesoLento] ... segundo 2 de 3
+  [i] isAlive() = true -> todavia no puedo pedir exitValue(). Espero 1 s.
+[ProcesoLento] ... segundo 3 de 3
+[ProcesoLento] He terminado a tiempo. System.exit(0).
+  [i] isAlive() = false -> ahora si puedo llamar a exitValue().
+  ---------------------------------------------------
+  RESULTADO -> estado COMPLETADO | codigo 0 | PID 261 | 17:33:43.920 -> 17:33:46.990 (3070 ms)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ Proceso de 30 s con limite de 3 s
+####################################################
+  Comando : java -cp <classpath> es.ilerna.psp.gmm.worker.ProcesoLento 30
+  PID     : 279  (proceso iniciado)
+  ------------- salida del proceso hijo -------------
+  [i] waitFor(3, SECONDS): espero como maximo 3 s...
+[ProcesoLento] Empiezo. Voy a tardar 30 segundo(s).
+[ProcesoLento] ... segundo 1 de 30
+[ProcesoLento] ... segundo 2 de 30
+  ---------------------------------------------------
+  [AVISO] El proceso PID 279 sigue ejecutandose tras 3 s. Se ha superado el tiempo maximo.
+  Paso 1: destroy() -> se pide al proceso que termine.
+  Paso 2: espero 2 s a que se cierre...
+  Paso 3: no hace falta destroyForcibly(), ya ha terminado.
+  Paso 4: confirmacion -> isAlive() = false
+  ---------------------------------------------------
+  RESULTADO -> estado TIMEOUT | codigo 143 | PID 279 | 17:33:46.997 -> 17:33:50.017 (3019 ms)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 03. CONTROL DEL CICLO DE VIDA DE PROCESOS
+====================================================
+[1] Bateria de 7 ejecuciones (M3.1)
+[2] Espera completa con waitFor() (M3.2)
+[3] Espera limitada con waitFor(timeout) (M3.2)
+[4] Comprobar fin antes de exitValue() (M3.2)
+[5] Cancelacion por timeout paso a paso (M3.3)
+[6] Cancelacion manual por el usuario
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

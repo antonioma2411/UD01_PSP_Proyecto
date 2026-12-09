@@ -14,6 +14,9 @@ Funciona en **Windows y Linux sin modificar el código fuente**: el programa det
 operativo y elige el comando equivalente en cada caso. No usa rutas propias de ningún equipo:
 los procesos Java hijos se lanzan con el mismo classpath con el que se ha arrancado el programa.
 
+Probado en Windows 11 (Java 21) y en Linux (Ubuntu 24.04 en Docker, Java 21) con el mismo jar:
+los 19 tests y las 16 ejecuciones del banco de pruebas dan el mismo resultado en los dos.
+
 ## Requisitos
 
 - JDK 17 o superior (probado con Java 21).
@@ -62,6 +65,15 @@ java -cp target/classes es.ilerna.psp.gmm.Main
 ```
 
 También se puede lanzar con Maven en ambos sistemas: `mvn compile exec:exec`.
+
+### Linux desde Windows con Docker
+
+Sin tener un equipo Linux, desde la carpeta del proyecto (PowerShell):
+
+```powershell
+docker run --rm -it -v "${PWD}:/app" -w /app maven:3.9-eclipse-temurin-21 `
+  sh -c "mvn -q clean package && java -jar target/gmm-java-1.0.jar"
+```
 
 ## Menú principal
 

@@ -1,0 +1,1 @@
+La vocal 'X' no es valida. Use A, E, I, O o U.

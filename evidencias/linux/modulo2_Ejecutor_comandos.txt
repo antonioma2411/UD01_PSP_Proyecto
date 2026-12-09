@@ -1,0 +1,307 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Listar archivos
+    Comando    : ls -la
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] ls
+        [1] -la
+    Directorio : /app
+    PID        : 72
+------------------- SALIDA -------------------------
+total 16
+drwxrwxrwx 1 root root 4096 Dec  9 17:32 .
+drwxr-xr-x 1 root root 4096 Dec  9 17:33 ..
+drwxrwxrwx 1 root root 4096 Nov 27 14:14 datos
+drwxrwxrwx 1 root root 4096 Dec  9 14:18 docs
+-rwxrwxrwx 1 root root  398 Nov 27 14:12 .gitignore
+drwxrwxrwx 1 root root 4096 Dec  9 17:31 logs
+-rwxrwxrwx 1 root root 3206 Dec  2 15:17 pom.xml
+-rwxrwxrwx 1 root root 6591 Dec  9 14:15 README.md
+drwxrwxrwx 1 root root 4096 Dec  9 17:31 resultados
+drwxrwxrwx 1 root root 4096 Nov 25 14:53 src
+drwxr-xr-x 1 root root 4096 Dec  9 17:32 target
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Obtener nombre del equipo
+    Comando    : hostname
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] hostname
+    Directorio : /app
+    PID        : 74
+------------------- SALIDA -------------------------
+gmm-linux
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Consultar version de Java
+    Comando    : /opt/java/openjdk/bin/java -version
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] /opt/java/openjdk/bin/java
+        [1] -version
+    Directorio : /app
+    PID        : 75
+------------------- SALIDA -------------------------
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Se lanzara es.ilerna.psp.gmm.worker.ProgramaAuxiliar como proceso hijo.
+Nombre que recibira como argumento (puede tener espacios): Codigo de salida que devolvera (0-255): 
+>>> Operacion: Ejecutar clase Java auxiliar
+    Comando    : /opt/java/openjdk/bin/java -cp /app/target/gmm-java-1.0.jar es.ilerna.psp.gmm.worker.ProgramaAuxiliar "Ana Garcia" 3
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] /opt/java/openjdk/bin/java
+        [1] -cp
+        [2] /app/target/gmm-java-1.0.jar
+        [3] es.ilerna.psp.gmm.worker.ProgramaAuxiliar
+        [4] Ana Garcia
+        [5] 3
+    Directorio : /app
+    PID        : 92
+------------------- SALIDA -------------------------
+[ProgramaAuxiliar] Hola, Ana Garcia.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = Ana Garcia
+    args[1] = 3
+[ProgramaAuxiliar] Termino con System.exit(3).
+----------------------------------------------------
+[ERROR TIPO 2] El proceso se inicio correctamente, pero termino con codigo de error: 3
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Directorio actual: /app
+Nueva ruta (ENTER para no cambiar): [OK] Nuevo directorio de trabajo: /app/datos
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app/datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+>>> Operacion: Listar archivos
+    Comando    : ls -la
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] ls
+        [1] -la
+    Directorio : /app/datos
+    PID        : 110
+------------------- SALIDA -------------------------
+total 2052
+drwxrwxrwx 1 root root    4096 Nov 27 14:14 .
+drwxrwxrwx 1 root root    4096 Dec  9 17:32 ..
+drwxrwxrwx 1 root root    4096 Nov 25 14:53 planificacion
+-rwxrwxrwx 1 root root 2099638 Nov 27 14:09 texto_prueba.txt
+----------------------------------------------------
+[OK] Proceso finalizado correctamente. Codigo de salida: 0
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app/datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+####################################################
+ CASO 1: programa que NO PUEDE INICIARSE
+ Se intenta ejecutar un fichero de texto como si fuera un programa.
+####################################################
+>>> Operacion: Ejecutar un fichero que no es un programa
+    Comando    : /tmp/gmm_no_ejecutable13589596372681935128.txt
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] /tmp/gmm_no_ejecutable13589596372681935128.txt
+    Directorio : /app/datos
+
+[ERROR TIPO 1] El programa no ha podido iniciarse.
+               Motivo: Cannot run program "/tmp/gmm_no_ejecutable13589596372681935128.txt" (in directory "/app/datos"): Exec failed, error: 13 (Permission denied) 
+
+####################################################
+ CASO 2: proceso que arranca pero DEVUELVE UN ERROR
+ ProgramaAuxiliar termina con System.exit(3).
+####################################################
+>>> Operacion: Clase auxiliar con codigo de error
+    Comando    : /opt/java/openjdk/bin/java -cp /app/target/gmm-java-1.0.jar es.ilerna.psp.gmm.worker.ProgramaAuxiliar "prueba de error" 3
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] /opt/java/openjdk/bin/java
+        [1] -cp
+        [2] /app/target/gmm-java-1.0.jar
+        [3] es.ilerna.psp.gmm.worker.ProgramaAuxiliar
+        [4] prueba de error
+        [5] 3
+    Directorio : /app/datos
+    PID        : 112
+------------------- SALIDA -------------------------
+[ProgramaAuxiliar] Hola, prueba de error.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = prueba de error
+    args[1] = 3
+[ProgramaAuxiliar] Termino con System.exit(3).
+----------------------------------------------------
+[ERROR TIPO 2] El proceso se inicio correctamente, pero termino con codigo de error: 3
+
+####################################################
+ CASO 3: comando NO DISPONIBLE en este sistema operativo
+ Se pide un comando propio del otro sistema operativo.
+####################################################
+>>> Operacion: Comando de otro sistema operativo
+    Comando    : ipconfig
+    Argumentos : (se pasan por separado a ProcessBuilder)
+        [0] ipconfig
+    Directorio : /app/datos
+
+[ERROR TIPO 3] Comando no disponible en este sistema operativo.
+               No se encuentra 'ipconfig' en el PATH ni como fichero.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 02. EJECUTOR MULTIPLATAFORMA DE COMANDOS
+====================================================
+ Sistema: Linux
+ Directorio de trabajo: /app/datos
+----------------------------------------------------
+[1] Listar archivos
+[2] Mostrar informacion de red
+[3] Obtener nombre del equipo
+[4] Consultar version de Java
+[5] Ejecutar una clase Java auxiliar
+[6] Cambiar directorio de trabajo
+[7] Demostracion de los 3 tipos de error
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

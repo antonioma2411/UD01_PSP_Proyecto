@@ -1,0 +1,279 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.1 Captura de la salida estandar
+####################################################
+  Proceso hijo iniciado. PID 317
+  getInputStream() -> InputStreamReader(UTF-8) -> BufferedReader
+  ------------- texto recibido del hijo -------------
+    1 | total 16
+    2 | drwxrwxrwx 1 root root 4096 Dec  9 17:32 .
+    3 | drwxr-xr-x 1 root root 4096 Dec  9 17:33 ..
+    4 | drwxrwxrwx 1 root root 4096 Nov 27 14:14 datos
+    5 | drwxrwxrwx 1 root root 4096 Dec  9 14:18 docs
+    6 | -rwxrwxrwx 1 root root  398 Nov 27 14:12 .gitignore
+    7 | drwxrwxrwx 1 root root 4096 Dec  9 17:33 logs
+    8 | -rwxrwxrwx 1 root root 3206 Dec  2 15:17 pom.xml
+    9 | -rwxrwxrwx 1 root root 6591 Dec  9 14:15 README.md
+   10 | drwxrwxrwx 1 root root 4096 Dec  9 17:31 resultados
+   11 | drwxrwxrwx 1 root root 4096 Nov 25 14:53 src
+   12 | drwxr-xr-x 1 root root 4096 Dec  9 17:32 target
+  ---------------------------------------------------
+  Lineas recibidas: 12
+  Codigo de salida del hijo: 0 (COMPLETADO)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.2 Captura de errores con getErrorStream()
+####################################################
+  ProgramaConErrores intenta abrir un fichero que no existe (error controlado).
+  Proceso hijo iniciado. PID 319
+  --- getInputStream()  -> salida normal: 4 linea(s) ---
+  [OUT] OUT 1: Empiezo a trabajar.
+  [OUT] OUT 2: Voy a abrir el fichero fichero_que_no_existe_gmm.txt
+  [OUT] OUT 3: Sigo funcionando despues del error.
+  [OUT] OUT 4: Termino.
+  --- getErrorStream()  -> errores: 2 linea(s) ---
+  [ERR] ERR 1: No se encuentra el fichero fichero_que_no_existe_gmm.txt
+  [ERR] ERR 2: Detalle -> fichero_que_no_existe_gmm.txt (No such file or directory)
+  Codigo de salida del hijo: 1 (ERROR)
+  [OK] Error controlado detectado: el hijo informo por stderr y termino con codigo 1.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.3 Flujos separados vs redirectErrorStream(true)
+####################################################
+
+  A) FLUJOS SEPARADOS (por defecto)
+  Proceso hijo iniciado. PID 337
+  --- getInputStream(): 4 linea(s) ---
+  [OUT] OUT 1: Empiezo a trabajar.
+  [OUT] OUT 2: Voy a abrir el fichero fichero_que_no_existe_gmm.txt
+  [OUT] OUT 3: Sigo funcionando despues del error.
+  [OUT] OUT 4: Termino.
+  --- getErrorStream(): 2 linea(s) ---
+  [ERR] ERR 1: No se encuentra el fichero fichero_que_no_existe_gmm.txt
+  [ERR] ERR 2: Detalle -> fichero_que_no_existe_gmm.txt (No such file or directory)
+  Codigo de salida del hijo: 1 (ERROR)
+
+  B) FLUJOS COMBINADOS con redirectErrorStream(true)
+  Proceso hijo iniciado. PID 355
+  --- getInputStream() (salida + errores): 6 linea(s) ---
+  [MIX] OUT 1: Empiezo a trabajar.
+  [MIX] OUT 2: Voy a abrir el fichero fichero_que_no_existe_gmm.txt
+  [MIX] ERR 1: No se encuentra el fichero fichero_que_no_existe_gmm.txt
+  [MIX] ERR 2: Detalle -> fichero_que_no_existe_gmm.txt (No such file or directory)
+  [MIX] OUT 3: Sigo funcionando despues del error.
+  [MIX] OUT 4: Termino.
+  --- getErrorStream() (queda vacio): 0 linea(s) ---
+  Codigo de salida del hijo: 1 (ERROR)
+
+  DIFERENCIAS:
+   - Separados: se sabe que linea es error y cual no, pero se pierde el orden
+     real (primero se leen todas las OUT y luego todas las ERR). Hay que leer
+     los dos flujos; si uno se llena y no se lee, el hijo se queda bloqueado.
+   - Combinados: un solo flujo, las lineas salen en el orden real en que se
+     escribieron y solo hay que leer uno (sin riesgo de bloqueo), pero ya no
+     se puede distinguir que lineas eran errores. getErrorStream() queda vacio.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.4 Guardar la salida en ficheros UTF-8
+####################################################
+  Proceso hijo iniciado. PID 373
+  Codigo de salida del hijo: 1 (ERROR)
+
+  Ficheros generados (UTF-8):
+  1) Sobrescribir          resultados/salida_sobrescribir.txt          7 lineas
+  2) Anadir                resultados/salida_anadir.txt                7 lineas
+  3a) Salida sin errores   resultados/salida_sin_errores.txt           5 lineas
+  3b) Solo errores         logs/errores_procesos.log                   3 lineas
+
+  [i] Repita esta opcion: el fichero 1 siempre tiene las mismas lineas,
+      el 2 y el de errores crecen en cada ejecucion.
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.5 Envio automatico a EcoLector y cierre de su entrada
+####################################################
+  Proceso hijo iniciado. PID 391
+  PADRE envia    > hola EcoLector
+  HIJO responde  < ECO> HOLA ECOLECTOR (14 caracteres)
+  PADRE envia    > programación de servicios y procesos
+  HIJO responde  < ECO> PROGRAMACIÓN DE SERVICIOS Y PROCESOS (36 caracteres)
+  PADRE envia    > año 2026: ñandú
+  HIJO responde  < ECO> AÑO 2026: ÑANDÚ (15 caracteres)
+  PADRE cierra la entrada del hijo (close) sin enviar FIN...
+  HIJO responde  < ECO> Fin de entrada detectado. He procesado 3 mensaje(s). Adios.
+  Codigo de salida del hijo: 0 (COMPLETADO)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.6 Herencia de consola con inheritIO()
+####################################################
+  Con inheritIO() el hijo usa la MISMA consola que GMM-Java: escribe
+  directamente en pantalla y el padre no recibe nada por las tuberias.
+  Proceso hijo iniciado. PID 409
+  ---- lo siguiente lo escribe el hijo, no GMM-Java ----
+[ProgramaAuxiliar] Hola, consola heredada.
+[ProgramaAuxiliar] He recibido 2 argumento(s):
+    args[0] = consola heredada
+    args[1] = 0
+[ProgramaAuxiliar] Termino con System.exit(0).
+  Codigo de salida del hijo: 0 (COMPLETADO)
+  ------------------------------------------------------
+  [i] getInputStream().read() devuelve -1 -> el padre no ha capturado nada (-1 = flujo vacio).
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+
+####################################################
+ M4.5 Conversacion con EcoLector (escriba FIN para terminar)
+####################################################
+  Proceso hijo iniciado. PID 427
+  PADRE escribe >   HIJO responde  < ECO> HOLA HIJO (9 caracteres)
+  PADRE escribe >   HIJO responde  < ECO> SEGUNDA LINEA (13 caracteres)
+  PADRE escribe >   HIJO responde  < ECO> Orden FIN recibida. He procesado 2 mensaje(s). Adios.
+  Codigo de salida del hijo: 0 (COMPLETADO)
+
+Pulse ENTER para continuar...====================================================
+ MODULO 04. GESTION DE ENTRADA, SALIDA Y REGISTROS
+====================================================
+[1] Capturar la salida estandar (M4.1)
+[2] Capturar los errores con getErrorStream() (M4.2)
+[3] Flujos separados vs redirectErrorStream(true) (M4.3)
+[4] Guardar en ficheros: sobrescribir, anadir y errores aparte (M4.4)
+[5] EcoLector: conversacion interactiva (M4.5)
+[6] EcoLector: envio automatico y cierre de la entrada (M4.5)
+[7] Herencia de consola con inheritIO() (M4.6)
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.

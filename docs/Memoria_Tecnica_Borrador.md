@@ -1,9 +1,9 @@
 # Memoria técnica · GMM-Java (borrador)
 
-> **Borrador para revisar.** Los datos (tiempos, resultados, clases) son los reales del proyecto.
-> Los huecos marcados con **[COMPLETAR]** son personales o dependen de una prueba que tengo que
-> hacer yo (por ejemplo, la ejecución en Linux). Al terminar, exportar a PDF como
-> `UD01_PSP_GMM_NombreApellidos.pdf`.
+> **Borrador para revisar.** Todos los datos (tiempos, resultados, clases, capturas) son los reales
+> del proyecto en Windows 11 y en Linux (contenedor Docker con Ubuntu 24.04). Antes de entregarlo,
+> repasar la redacción, sobre todo la sección 10, y exportar a PDF como
+> `UD01_PSP_GMM_AntonioManuelGonzalezMartinez.pdf`.
 
 ---
 
@@ -12,9 +12,9 @@
 **Programación de Servicios y Procesos · UD01 · Proyecto**
 **GMM-Java: Gestor Multiproceso Multiplataforma**
 
-- Alumno/a: **[COMPLETAR: Nombre y apellidos]**
+- Alumno: **Antonio Manuel González Martínez**
 - Ciclo y curso: 2º DAM · ILERNA
-- Fecha de entrega: **[COMPLETAR]**
+- Fecha: diciembre de 2026
 - Repositorio: https://github.com/antonioma2411/UD01_PSP_Proyecto
 
 **Índice**
@@ -102,7 +102,30 @@ reutilizable"); y los programas hijos están aislados en `worker/`.
 Carpetas de trabajo: `datos/` (entrada), `resultados/` y `logs/` (generados, fuera de Git),
 `evidencias/` (salidas guardadas) y `docs/` (esta memoria).
 
-**[COMPLETAR opcional: insertar un diagrama de clases o el mapa de módulos]**
+Mapa de cómo se conectan los módulos:
+
+```
+                         Main (menú [1..8] + try/catch)
+                                      │
+  ┌─────────┬─────────┬─────────┬─────┴───┬─────────┬─────────┬─────────┐
+  ▼         ▼         ▼         ▼         ▼         ▼         ▼         ▼
+ [1]M01    [2]M02    [3]M03    [4]M04    [5]M05    [6]M06    [7]M07    [8]
+ Monitor   Ejecutor  Ciclo de  Entrada/  Lanzador  Bernstein Planif.   Historial
+ Entorno   Multipl.  vida      Salida    paralelo  (sin      CPU (sin     │
+    │         │         │         │         │      procesos) procesos)    │
+    │         └─────────┴────┬────┴─────────┘                             │
+    │                        ▼                                            │
+    │        util/EjecutorProcesos (componente reutilizable)              │
+    │        crearComando · crearComandoJava · ejecutar                   │
+    │                        │ ProcessBuilder.start()                     │
+    ▼                        ▼                                            │
+ util/SistemaOperativo   worker/ (procesos hijos en otra JVM)             │
+ Windows / Linux         ProgramaAuxiliar · ProcesoLento ·                │
+ charset IBM850/UTF-8    ProgramaConErrores · EcoLector ·                 │
+                         ProcesadorFichero ──▶ resultados/Resultado_X.txt │
+                                                                          │
+ procesos/RegistroEjecucion ──▶ logs/historial_ejecuciones.log ◀──────────┘
+```
 
 ---
 
@@ -208,8 +231,8 @@ Carpetas de trabajo: `datos/` (entrada), `resultados/` y `logs/` (generados, fue
   antes que el proceso expulsado (cola `LinkedList`).
 - **Tests de JUnit 5** para el Módulo 07 (19 tests): son cálculos deterministas que se pueden
   comprobar automáticamente.
-
-**[COMPLETAR: añadir si hay alguna decisión que quiera explicar con mis palabras]**
+- **Código sencillo a propósito**: bucles `for`, `ArrayList`, `HashSet` y `switch`, sin streams ni
+  lambdas, para que cada paso se pueda seguir y explicar.
 
 ---
 
@@ -273,7 +296,19 @@ Niveles: {P1 ‖ P2} → P3 → P4: 3 pasos en lugar de 4.
 `java -version`, clase auxiliar con el argumento "Ana Garcia" y código 3, cambio de directorio a
 `datos/` y demostración de los tres tipos de error.
 
-**[COMPLETAR: añadir 3-5 capturas de pantalla que aporten evidencia (menú, módulo 5, un Gantt)]**
+Capturas de las ejecuciones reales (también en `evidencias/capturas/`):
+
+![Figura 1. Menú principal de GMM-Java en Windows](../evidencias/capturas/01_menu_principal_windows.png)
+
+*Figura 1. Menú principal en Windows: cabecera con SO, versión de Java y procesadores.*
+
+![Figura 2. Módulo 05: secuencial frente a concurrente en Windows](../evidencias/capturas/02_modulo5_concurrente_windows.png)
+
+*Figura 2. Módulo 05 en Windows: los 5 procesos, el recuento coincide con la referencia y los tiempos.*
+
+![Figura 3. Módulo 06: matriz de compatibilidad y grafo](../evidencias/capturas/05_modulo6_matriz_grafo_windows.png)
+
+*Figura 3. Módulo 06: matriz de compatibilidad, grafo de dependencias y esquema por niveles.*
 
 ---
 
@@ -294,18 +329,51 @@ ejecución:
 | Variables de entorno mostradas | `TEMP`, `TMP`, `USERNAME`, `COMPUTERNAME` | `HOME`, `USER`, `SHELL` |
 | `destroy()` | Termina el proceso de forma forzosa | Envía SIGTERM (el proceso puede cerrar ordenadamente) |
 
-Resultados en Windows 11 (Java 21, 12 núcleos): todos los módulos funcionan (ver sección 6);
-secuencial 873,7 ms frente a concurrente 257,4 ms.
+**Entornos de prueba**
 
-Resultados en Linux: **[COMPLETAR tras ejecutar en Linux (máquina virtual, WSL o equipo del
-aula): distribución, versión de Java, núcleos, tiempos del Módulo 05 y observaciones. Pasos:
-`mvn clean package` y `java -jar target/gmm-java-1.0.jar`; probar las opciones 1, 2, 3 y 5]**
+- Windows: Windows 11, Microsoft OpenJDK 21.0.13, 12 núcleos, Maven de NetBeans.
+- Linux: contenedor Docker `maven:3.9-eclipse-temurin-21` (Ubuntu 24.04.5 LTS, kernel
+  6.6 WSL2, OpenJDK Temurin 21.0.12, 12 núcleos). Se copió el proyecto sin `target/` y se ejecutó
+  `mvn clean test package` y después `java -jar target/gmm-java-1.0.jar` con las mismas entradas
+  que en Windows. Salidas en `evidencias/linux/`.
+
+**Resultados comparados**
 
 | Medida | Windows | Linux |
 |---|---|---|
-| Tiempo secuencial (Módulo 05) | 873,7 ms | [COMPLETAR] |
-| Tiempo concurrente (Módulo 05) | 257,4 ms | [COMPLETAR] |
-| Recuento total de vocales | 709 857 | [COMPLETAR: debe coincidir] |
+| `mvn clean test package` | BUILD SUCCESS, 19 tests OK | BUILD SUCCESS, 19 tests OK |
+| Comando para listar archivos | `cmd.exe /c dir` | `ls -la` |
+| Módulo 03 · `dir`/`ls` de carpeta inexistente | código 1 | código 2 |
+| Módulo 03 · `ProcesoLento` cancelado por timeout | código 1 (`TerminateProcess`) | código **143** = 128 + 15 (SIGTERM) |
+| Módulo 03 · `hostname` | 75 ms | 20 ms |
+| Módulo 02 · comando del otro SO (`ipconfig` en Linux / `ifconfig` en Windows) | ERROR TIPO 3 | ERROR TIPO 3 |
+| Módulo 04 · EcoLector y tildes (`AÑO 2026: ÑANDÚ`) | correcto | correcto |
+| Módulo 05 · tiempo secuencial | 873,7 ms | 866,0 ms |
+| Módulo 05 · tiempo concurrente | 257,4 ms | 270,2 ms |
+| Módulo 05 · total de vocales | 709 857 | 709 857 (coincide) |
+| Módulo 07 · banco de pruebas | 16 de 16 OK | 16 de 16 OK |
+| Separador decimal en la salida | coma (`873,7`) | punto (`866.0`) |
+
+**Observaciones**
+
+- El mismo jar funciona en los dos sistemas sin tocar el código: solo cambia el comando elegido
+  por `SistemaOperativo`.
+- El código 143 en Linux demuestra que `destroy()` envía SIGTERM; el proceso terminó al recibirlo
+  y no hizo falta `destroyForcibly()`. En Windows `destroy()` ya es una terminación forzosa.
+- Los comandos del sistema arrancan más rápido en Linux (20 ms frente a 75 ms en `hostname`);
+  en el Módulo 05 los tiempos son muy parecidos porque el coste lo marca arrancar cada JVM.
+- El separador decimal cambia porque `String.format` usa la configuración regional del sistema
+  (español en Windows, la predeterminada en el contenedor).
+- En el contenedor no existen `USER` ni `SHELL`; el Módulo 01 muestra "(no definida)" sin fallar,
+  que es justo lo que pide el enunciado.
+
+![Figura 4. Linux: entorno y Módulo 05](../evidencias/capturas/06_linux_entorno_y_modulo5.png)
+
+*Figura 4. Linux (Docker, Ubuntu 24.04): versión de Java, núcleos y Módulo 05 con el mismo recuento.*
+
+![Figura 5. Linux: cancelación por timeout con SIGTERM](../evidencias/capturas/07_linux_modulo3_timeout_sigterm.png)
+
+*Figura 5. Linux: el timeout del Módulo 03 termina con código 143 (SIGTERM) y resumen de la batería.*
 
 ---
 
@@ -360,8 +428,91 @@ Análisis:
   ráfaga y pueden provocar inanición; RR es más justo y da mejor respuesta a costa de más cambios
   de proceso; FCFS es simple pero sufre el efecto convoy.
 
-**[COMPLETAR: adjuntar o resumir mis cálculos a mano de al menos 2-3 pruebas (por ejemplo 01, 06
-y 08) para demostrar el contraste]**
+### Cálculos a mano
+
+Las métricas usadas: **Retorno = Fin − Llegada**, **Espera = Retorno − Ráfaga**,
+**Respuesta = 1ª ejecución − Llegada**.
+
+**Prueba 01 · FCFS · P1(0,4), P2(1,3), P3(2,2), P4(3,1)**
+
+```
+  |  P1  |  P2  |  P3  |  P4  |
+  0      4      7      9      10
+```
+
+| Proc | Llegada | Ráfaga | 1ª ejec | Fin | Retorno | Espera | Respuesta |
+|---|---|---|---|---|---|---|---|
+| P1 | 0 | 4 | 0 | 4 | 4 − 0 = 4 | 4 − 4 = 0 | 0 − 0 = 0 |
+| P2 | 1 | 3 | 4 | 7 | 7 − 1 = 6 | 6 − 3 = 3 | 4 − 1 = 3 |
+| P3 | 2 | 2 | 7 | 9 | 9 − 2 = 7 | 7 − 2 = 5 | 7 − 2 = 5 |
+| P4 | 3 | 1 | 9 | 10 | 10 − 3 = 7 | 7 − 1 = 6 | 9 − 3 = 6 |
+| **Medias** | | | | | 24/4 = **6,00** | 14/4 = **3,50** | 14/4 = **3,50** |
+
+**Prueba 06 · Round Robin q=3 · P1(0,9), P2(1,5), P3(2,3), P4(3,5)**
+
+Es la prueba que comprueba la regla de la cola: en t=3 llega P4 justo cuando P1 agota su quantum.
+
+| t | Qué pasa | Cola después | CPU |
+|---|---|---|---|
+| 0 | Llega P1 y entra en la CPU | `[ ]` | P1 |
+| 1-2 | Llegan P2 y P3 | `[P2, P3]` | P1 |
+| 3 | 1º llega P4; 2º P1 agota q (le quedan 6) y va al final | `[P3, P4, P1]` | P2 (3-6) |
+| 6 | P2 agota q (le quedan 2) | `[P4, P1, P2]` | P3 (6-9) |
+| 9 | P3 termina | `[P1, P2]` | P4 (9-12) |
+| 12 | P4 agota q (le quedan 2) | `[P2, P4]` | P1 (12-15) |
+| 15 | P1 agota q (le quedan 3) | `[P4, P1]` | P2 (15-17) |
+| 17 | P2 termina | `[P1]` | P4 (17-19) |
+| 19 | P4 termina | `[ ]` | P1 (19-22) |
+
+```
+  |  P1  |  P2  |  P3  |  P4  |  P1  |  P2  |  P4  |  P1  |
+  0      3      6      9      12     15     17     19     22
+```
+
+| Proc | Llegada | Ráfaga | 1ª ejec | Fin | Retorno | Espera | Respuesta |
+|---|---|---|---|---|---|---|---|
+| P1 | 0 | 9 | 0 | 22 | 22 | 13 | 0 |
+| P2 | 1 | 5 | 3 | 17 | 16 | 11 | 2 |
+| P3 | 2 | 3 | 6 | 9 | 7 | 4 | 4 |
+| P4 | 3 | 5 | 9 | 19 | 16 | 11 | 6 |
+| **Medias** | | | | | 61/4 = **15,25** | 39/4 = **9,75** | 12/4 = **3,00** |
+
+Si en t=3 se encolara P1 antes que P4, el Gantt cambiaría
+(`P1[0-3] P2[3-6] P3[6-9] P1[9-12] P4[12-15] P2[15-17] P1[17-20] P4[20-22]`) y la espera media
+sería 40/4 = 10,00. Por eso el enunciado fija la regla, y el simulador la aplica.
+
+**Prueba 08 · SRTF · P1(0,10), P2(1,4), P3(2,2), P4(6,1)**
+
+| t | Llega | Candidatos (restante) | CPU | Motivo |
+|---|---|---|---|---|
+| 0 | P1 | P1(10) | P1 | es el único |
+| 1 | P2 | P1(9), P2(4) | P2 | 4 < 9 → expropia a P1 |
+| 2 | P3 | P2(3), P1(9), P3(2) | P3 | 2 < 3 → expropia a P2 |
+| 4 | — | P1(9), P2(3) | P2 | P3 terminó; el menor es P2 |
+| 6 | P4 | P2(1), P1(9), P4(1) | P2 | empate 1 = 1 → no expropia; P2 termina en 7 |
+| 7 | — | P1(9), P4(1) | P4 | termina en 8 |
+| 8 | — | P1(9) | P1 | termina en 17 |
+
+| Proc | Llegada | Ráfaga | 1ª ejec | Fin | Retorno | Espera | Respuesta |
+|---|---|---|---|---|---|---|---|
+| P1 | 0 | 10 | 0 | 17 | 17 | 7 | 0 |
+| P2 | 1 | 4 | 1 | 7 | 6 | 2 | 0 |
+| P3 | 2 | 2 | 2 | 4 | 2 | 0 | 0 |
+| P4 | 6 | 1 | 7 | 8 | 2 | 1 | 1 |
+| **Medias** | | | | | 27/4 = **6,75** | 10/4 = **2,50** | 1/4 = **0,25** |
+
+En el empate de t=6 el resultado sería el mismo aunque se expropiara en caso de empate, porque el
+desempate por llegada también daría ganador a P2 (llegó en 1; P4 en 6). No hay diferencia que
+justificar.
+
+![Figura 6. Prueba 08 en el simulador](../evidencias/capturas/03_modulo7_prueba08_srtf_windows.png)
+
+*Figura 6. Prueba 08 (SRTF) en el simulador: Gantt con interrupciones, métricas y contraste con el
+cálculo a mano.*
+
+![Figura 7. Comprobación de todo el banco](../evidencias/capturas/04_modulo7_banco_16_de_16_windows.png)
+
+*Figura 7. Comprobación automática del banco de pruebas: 16 de 16 ejecuciones coinciden.*
 
 ---
 
@@ -377,27 +528,41 @@ y 08) para demostrar el contraste]**
 | `destroy()` no se comporta igual en los dos sistemas | En Windows es forzoso; en Linux envía SIGTERM | Secuencia `destroy()` → comprobar → `destroyForcibly()` → `waitFor()` |
 | Resultados de planificación que dependen de los empates | Si dos procesos empatan, el orden cambia el Gantt | Regla fija y documentada (llegada, después ID; en RR los que llegan al acabar el quantum van antes que el expulsado) y comprobada con 19 tests |
 | Riesgo de que el hijo se bloquee si nadie lee su salida | El buffer de la tubería se llena | Leer siempre la salida (o redirigirla / `inheritIO()`) antes de esperar al proceso |
-
-**[COMPLETAR/REVISAR: dejar solo las que me hayan pasado de verdad y añadir otras que recuerde]**
+| Probar en Linux sin tener un equipo Linux | Solo disponía de Windows | Contenedor Docker con Ubuntu 24.04 y Java 21: mismo proyecto, mismas entradas, salidas en `evidencias/linux/` |
+| Códigos de salida distintos en Linux (143 tras el timeout, 2 en `ls`) | Cada SO usa sus propios códigos (128 + nº de señal en Linux) | No es un error: el programa guarda el código que devuelve el SO y el estado (TIMEOUT / ERROR) se decide igual en los dos |
 
 ---
 
 ## 10. Conclusiones personales y posibles mejoras
 
-**Conclusiones** **[COMPLETAR con mis palabras; ideas de partida]**:
+**Conclusiones**
 
-- He entendido la diferencia entre programa y proceso, y que un proceso hijo tiene sus propios
-  flujos que el padre tiene que leer o redirigir.
-- Lanzar procesos tiene un coste real: la ejecución concurrente fue 3,39 veces más rápida, pero
-  no 5 veces, por el arranque de cada JVM y la competencia por los recursos.
-- Las condiciones de Bernstein permiten decidir de forma sistemática qué tareas pueden ir en
-  paralelo, aunque solo como modelo estático.
-- Hacer los cálculos de planificación a mano y compararlos con el simulador me ha obligado a
-  fijar reglas de desempate claras.
+Este proyecto me ha servido para ver en la práctica la diferencia entre un programa y un
+proceso. Al lanzar procesos hijos desde Java he comprobado que cada uno tiene sus propios flujos
+de entrada, salida y error, y que el padre tiene que leerlos, redirigirlos o heredarlos; si no lo
+hace, el hijo se puede bloquear.
+
+También he aprendido que hacer las cosas en paralelo no es gratis. En el Módulo 05 la ejecución
+concurrente fue unas 3,4 veces más rápida en Windows (873,7 ms frente a 257,4 ms) y algo más de
+3 veces en Linux (866,0 ms frente a 270,2 ms), pero nunca 5 veces, porque cada proceso arranca su
+propia JVM y los cinco compiten por el mismo fichero y por los núcleos.
+
+Probar el mismo jar en Windows y en Linux me ha demostrado que la portabilidad depende de no
+escribir rutas ni comandos fijos: con `ProcessBuilder`, los argumentos en lista y una clase que
+detecta el sistema operativo, el código no cambia. Las diferencias que aparecieron (códigos de
+salida, `destroy()` con SIGTERM, separador decimal) son del sistema, no del programa.
+
+Las condiciones de Bernstein me han dado una forma sistemática de decidir qué tareas pueden ir en
+paralelo, entendiendo que es solo un modelo estático. Y en la planificación de CPU, hacer los
+cálculos a mano y compararlos con el simulador me obligó a fijar reglas de desempate claras;
+también me quedó claro que no hay un algoritmo mejor para todo, sino que cada uno favorece una
+métrica distinta.
 
 **Posibles mejoras**:
 
-- Probar y documentar a fondo la ejecución en Linux y en macOS.
+- Probar en un Linux real con escritorio (no solo en un contenedor) y añadir soporte para macOS.
+- Usar siempre `Locale` español al dar formato a los números para que la salida sea igual en
+  todos los sistemas.
 - Leer stdout y stderr en hilos separados para procesos que generan mucha salida.
 - Cargar los procesos de planificación desde un fichero de `datos/planificacion/`.
 - Exportar el Gantt y las tablas a fichero (CSV o HTML) y añadir más algoritmos (colas multinivel).

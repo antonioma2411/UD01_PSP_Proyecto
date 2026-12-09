@@ -1,0 +1,5 @@
+Fichero: texto_prueba.txt
+Vocal: O
+Apariciones: 151033
+Tiempo de recuento: 150 ms
+PID: 579

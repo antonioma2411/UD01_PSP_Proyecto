@@ -1,0 +1,90 @@
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Comprobacion del banco de pruebas (medias: espera / retorno / respuesta)
+
+  Prueba Algoritmo                        Simulador                Calculo a mano
+  01     FCFS                             3.50 / 6.00 / 3.50       OK
+  02     SJF                              4.00 / 8.00 / 4.00       OK
+  02     FCFS                             4.75 / 8.75 / 4.75       OK
+  03     Round Robin (q=2)                4.33 / 8.00 / 1.00       OK
+  04     Prioridades sin expropiacion     3.50 / 6.00 / 3.50       OK
+  05     Prioridades con expropiacion     3.00 / 7.67 / 0.67       OK
+  06     Round Robin (q=3)                9.75 / 15.25 / 3.00      OK
+  07     FCFS                             1.00 / 4.00 / 1.00       OK
+  07     SJF                              0.67 / 3.67 / 0.67       OK
+  08     SRTF                             2.50 / 6.75 / 0.25       OK
+  09     FCFS                             0.67 / 3.00 / 0.67       OK
+  09     Round Robin (q=2)                1.00 / 3.33 / 0.33       OK
+  10     FCFS                             6.00 / 9.25 / 6.00       OK
+  10     SJF                              3.75 / 7.00 / 3.75       OK
+  10     Round Robin (q=2)                7.75 / 11.00 / 3.00      OK
+  10     Prioridades sin expropiacion     5.50 / 8.75 / 5.50       OK
+
+  Ejecuciones correctas: 16 de 16
+
+Pulse ENTER para continuar...====================================================
+ MODULO 07. SIMULADOR DE PLANIFICACION DE CPU
+====================================================
+ Procesos cargados: 0 (origen: ninguno)
+[1] Introducir procesos a mano (M7.1)
+[2] Cargar los procesos de una prueba del banco
+[3] Ver los procesos actuales
+[4] Ejecutar un algoritmo: Gantt y metricas (M7.2-M7.4)
+[5] Comparar todos los algoritmos (M7.5)
+[6] Banco de pruebas: ejecutar una prueba (01-10)
+[7] Banco de pruebas: comprobar todas con el calculo a mano
+[0] Volver al menu principal
+
+Seleccione una opcion: 
+Volviendo al menu principal...
+
+====================================================
+          GMM-JAVA | GESTOR MULTIPROCESO
+====================================================
+Sistema operativo: Linux
+Version de Java: 21.0.12.1
+Procesadores disponibles: 12
+====================================================
+[1] Informacion del sistema
+[2] Ejecutor multiplataforma de comandos
+[3] Control y supervision de procesos
+[4] Gestion de entrada/salida y logs
+[5] Procesamiento paralelo de ficheros
+[6] Analisis de dependencias de Bernstein
+[7] Simulador de planificacion de CPU
+[8] Consultar registros de ejecucion
+[0] Salir
+
+Seleccione una opcion: 
+Hasta pronto. GMM-Java finalizado.
